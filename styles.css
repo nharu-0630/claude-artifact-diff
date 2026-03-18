@@ -1,0 +1,333 @@
+#cad-badge {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100000;
+  background: #2d2d5e;
+  color: #c8c8ff;
+  border: 1px solid #4a4a8a;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: "SF Mono", "Fira Code", ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  transition:
+    background 0.15s,
+    transform 0.1s;
+  user-select: none;
+}
+#cad-badge:hover {
+  background: #3d3d7e;
+  transform: translateY(-1px);
+}
+#cad-badge:active {
+  transform: translateY(0);
+}
+
+#cad-overlay {
+  position: fixed;
+  top: 60px;
+  right: 24px;
+  width: 720px;
+  height: 80vh;
+  max-height: calc(100vh - 80px);
+  z-index: 100001;
+  background: #0e0e1c;
+  border: 1px solid #2a2a4a;
+  border-radius: 12px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: "SF Mono", "Fira Code", ui-monospace, monospace;
+  font-size: 13px;
+  color: #c8c8e8;
+}
+
+.cad-ov-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: #16162e;
+  border-bottom: 1px solid #2a2a4a;
+  flex-shrink: 0;
+}
+.cad-ov-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: #a0a0dd;
+}
+.cad-ov-close {
+  background: transparent;
+  border: none;
+  color: #6666aa;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+}
+.cad-ov-close:hover {
+  color: #ee6666;
+}
+
+.cad-ov-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.cad-ov-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #5555aa;
+  line-height: 1.8;
+}
+
+.cad-ov-file-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: #12122a;
+  border-bottom: 1px solid #1e1e3a;
+}
+
+.cad-ov-ver-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+  background: #14142c;
+  border-bottom: 1px solid #1e1e3a;
+}
+
+.cad-ov-preview {
+  margin: 12px;
+  padding: 12px;
+  background: #0a0a18;
+  border: 1px solid #1e1e3a;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #8888bb;
+  overflow: auto;
+  max-height: 300px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.cad-ov-resize {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 50%, #3a3a6a 50%);
+  border-radius: 0 0 12px 0;
+}
+
+.cad-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #7777aa;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.cad-select {
+  background: #0c0c20;
+  color: #d0d0ff;
+  border: 1px solid #3a3a5a;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  max-width: 360px;
+}
+.cad-select:hover {
+  border-color: #6666aa;
+}
+
+#cad-ov-diff {
+  padding: 0;
+}
+
+.cad-stats {
+  padding: 6px 14px;
+  background: #10102a;
+  border-bottom: 1px solid #1e1e3a;
+  color: #7777aa;
+  font-size: 12px;
+}
+.cad-stat-add {
+  color: #44cc88;
+  font-weight: 700;
+}
+.cad-stat-rm {
+  color: #ee6666;
+  font-weight: 700;
+}
+
+.cad-no-change {
+  padding: 20px;
+  text-align: center;
+  color: #5555aa;
+  font-style: italic;
+}
+
+.cad-diff-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.cad-lineno {
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+  padding: 0 6px;
+  text-align: right;
+  color: #3a3a5a;
+  user-select: none;
+  font-size: 11px;
+  vertical-align: top;
+  border-right: 1px solid #1a1a2e;
+}
+
+.cad-sign {
+  width: 18px;
+  min-width: 18px;
+  max-width: 18px;
+  padding: 0 2px;
+  text-align: center;
+  font-weight: 700;
+  user-select: none;
+  vertical-align: top;
+}
+
+.cad-code {
+  padding: 0 10px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: #b0b0d0;
+}
+
+.cad-line-equal {
+  background: transparent;
+}
+
+.cad-line-add {
+  background: rgba(40, 160, 80, 0.1);
+}
+.cad-line-add .cad-sign {
+  color: #44cc88;
+}
+.cad-line-add .cad-code {
+  color: #88eebb;
+}
+
+.cad-line-remove {
+  background: rgba(200, 60, 60, 0.1);
+}
+.cad-line-remove .cad-sign {
+  color: #ee6666;
+}
+.cad-line-remove .cad-code {
+  color: #ee9999;
+}
+
+.cad-hunk-sep {
+  text-align: center;
+  color: #2a2a4a;
+  padding: 2px 0;
+  font-size: 14px;
+  background: #08081a;
+  border-top: 1px solid #1a1a2e;
+  border-bottom: 1px solid #1a1a2e;
+}
+
+@media (prefers-color-scheme: light) {
+  #cad-badge {
+    background: #eeeef8;
+    color: #4444aa;
+    border-color: #c0c0dd;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  }
+  #cad-badge:hover {
+    background: #e0e0f4;
+  }
+
+  #cad-overlay {
+    background: #fafaff;
+    border-color: #d0d0e0;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+    color: #333355;
+  }
+  .cad-ov-header {
+    background: #f0f0f8;
+    border-bottom-color: #d0d0e0;
+  }
+  .cad-ov-title {
+    color: #5555aa;
+  }
+  .cad-ov-close {
+    color: #9999bb;
+  }
+  .cad-ov-close:hover {
+    color: #cc4444;
+  }
+
+  .cad-ov-file-bar,
+  .cad-ov-ver-bar {
+    background: #f5f5fd;
+    border-bottom-color: #e0e0f0;
+  }
+  .cad-select {
+    background: #fff;
+    color: #333355;
+    border-color: #c0c0d0;
+  }
+  .cad-ov-preview {
+    background: #f5f5fd;
+    border-color: #e0e0f0;
+    color: #555577;
+  }
+  .cad-ov-resize {
+    background: linear-gradient(135deg, transparent 50%, #c0c0dd 50%);
+  }
+
+  .cad-stats {
+    background: #f0f0f8;
+    border-bottom-color: #e0e0f0;
+    color: #666688;
+  }
+  .cad-code {
+    color: #333355;
+  }
+  .cad-line-add {
+    background: rgba(40, 160, 80, 0.06);
+  }
+  .cad-line-add .cad-code {
+    color: #227744;
+  }
+  .cad-line-remove {
+    background: rgba(200, 60, 60, 0.06);
+  }
+  .cad-line-remove .cad-code {
+    color: #993333;
+  }
+  .cad-lineno {
+    color: #aaaacc;
+    border-right-color: #e8e8f0;
+  }
+  .cad-hunk-sep {
+    background: #f5f5ff;
+    border-color: #e0e0f0;
+    color: #bbbbdd;
+  }
+}
